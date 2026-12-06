@@ -63,8 +63,6 @@ pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px s
 <p class="note">O WhatsApp deve abrir com a mensagem pronta. Toque em enviar lá. Se não abrir, use o botão abaixo.</p>
 <pre id="txt"></pre>
 <button class="p" id="wa" type="button">Abrir WhatsApp novamente</button>
-<button class="s" id="cp" type="button">Copiar dados</button>
-<button class="s" id="pr" type="button">Imprimir / salvar em PDF</button>
 <button class="s" id="ed" type="button">Voltar e corrigir</button>
 <p class="note" id="msg" role="status"></p>
 </section>
@@ -128,10 +126,6 @@ $("f").onsubmit=function(e){e.preventDefault();if(!validate()){var b=document.qu
 $("ed").onclick=function(){$("res").style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
 function abrir(){var u="https://wa.me/"+WHATS+"?text="+encodeURIComponent(texto());var w=null;try{w=window.open(u,"_blank","noopener")}catch(e){}if(!w)$("msg").textContent="Se o WhatsApp não abriu, toque em Abrir WhatsApp novamente."}
 $("wa").onclick=abrir;
-$("cp").onclick=function(){var t=texto();
- function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();$("msg").textContent=ok?"Dados copiados. Cole na conversa para enviar.":"Não foi possível copiar. Selecione o texto acima e copie."}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$("msg").textContent="Dados copiados. Cole na conversa para enviar."},fb)}else fb()};
-$("pr").onclick=function(){try{window.print()}catch(e){$("msg").textContent="Use Copiar dados ou WhatsApp."}};
 load();
 </script>
 </body>
